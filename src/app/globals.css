@@ -1,26 +1,250 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-ivory: #F7F5EF;
+  --brand-green: #174C3C;
+  --brand-green-hover: #10382C;
+  --accent-amber: #D49A48;
+  --accent-amber-text: #8A5A12;
+  --surface-stone: #E9E5DB;
+  --text-charcoal: #26352F;
+  --text-muted: #52615B;
+  --surface-sage: #DCE8DF;
+  --surface-white: #FFFFFF;
+  --border-hairline: #DDD7CB;
+
+  /* PharmaCo V1.1 Motion System Tokens */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 160ms;
+  --duration-standard: 240ms;
+  --duration-modal: 280ms;
+  --duration-reveal: 540ms;
+  --duration-hero: 680ms;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-ivory);
+  --color-forest: var(--brand-green);
+  --color-forest-hover: var(--brand-green-hover);
+  --color-amber-soft: var(--accent-amber);
+  --color-amber-text: var(--accent-amber-text);
+  --color-stone: var(--surface-stone);
+  --color-charcoal: var(--text-charcoal);
+  --color-muted: var(--text-muted);
+  --color-sage: var(--surface-sage);
+  --color-hairline: var(--border-hairline);
+
+  --font-sans: var(--font-plus-jakarta), var(--font-noto-devanagari), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-ivory);
+  color: var(--text-charcoal);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--surface-sage);
+  color: var(--brand-green);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide visible scrollbar while preserving manual touch/wheel scrolling */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- Hero & UI Keyframes (GPU-composited transform/opacity only) --- */
+@keyframes heroImageSettle {
+  from {
+    opacity: 0.88;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerSlideRight {
+  from {
+    opacity: 0.4;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Continuous seamless right-to-left announcement ticker */
+@keyframes tickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: tickerScroll 36s linear infinite;
+}
+
+.ticker-container:hover .ticker-track,
+.ticker-container:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+.animate-hero-image {
+  animation: heroImageSettle var(--duration-hero) var(--ease-out-expo) both;
+}
+
+.animate-hero-1 {
+  animation: heroFadeUp 480ms var(--ease-out-expo) 60ms both;
+}
+
+.animate-hero-2 {
+  animation: heroFadeUp 540ms var(--ease-out-expo) 130ms both;
+}
+
+.animate-hero-3 {
+  animation: heroFadeUp 540ms var(--ease-out-expo) 200ms both;
+}
+
+.animate-hero-4 {
+  animation: heroFadeUp 540ms var(--ease-out-expo) 270ms both;
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn var(--duration-modal) var(--ease-standard) both;
+}
+
+.animate-modal-in {
+  animation: modalScaleIn var(--duration-modal) var(--ease-out-expo) both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideRight var(--duration-modal) var(--ease-out-expo) both;
+}
+
+/* Subtle editorial link underline animation */
+.editorial-link {
+  position: relative;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Scroll-triggered section reveal */
+.reveal-section {
+  transition: opacity var(--duration-reveal) var(--ease-out-expo),
+    transform var(--duration-reveal) var(--ease-out-expo);
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Accessibility: honor reduced-motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-image,
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-hero-4,
+  .animate-backdrop-in,
+  .animate-modal-in,
+  .animate-drawer-in,
+  .ticker-track {
+    animation: none !important;
+  }
+
+  .reveal-section,
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .editorial-link::after {
+    transition: none !important;
+  }
 }
